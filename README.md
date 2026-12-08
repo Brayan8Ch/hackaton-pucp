@@ -1,36 +1,35 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Agroclima Áncash
 
-## Getting Started
+Responsive web app (mobile + desktop) for communities of the Cordillera Blanca (Áncash, Peru):
 
-First, run the development server:
+- **Interactive map** of the model's forecast on its 3 km grid (70 × 35 cells): daily min/max temperature, humidity and wind.
+- **Crop suitability** (papa, maíz, quinua, haba, cebada, kiwicha): Apto / Con riesgo / No apto per cell, worst day of the next 7 days, with the reasons.
+- **Urgent alerts**: frost (daily min ≤ -1 °C) or wind ≥ 60 km/h in inhabited cells for today and tomorrow, plus the user's saved parcel. Shown in the page and as browser notifications (Android/desktop; iPhone only when added to the home screen).
+
+Demo data: model predictions for Jul–Aug 2024 (`promedio4_v3_8semillas.csv`, ensemble mean of 8 seeds). Crop thresholds are reference values; validate with INIA / Agencia Agraria. Only temperature, humidity and wind are used (no rain or soil).
+
+## Run
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+bun install
+bun dev          # http://localhost:3000
+bun run test     # unit tests for lib/
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Rebuild the data
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+`public/data/forecast.json` is generated from the model CSV (daily aggregates per cell, local time UTC-5):
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+unzip public/promedio4_v3_8semillas.zip -d /some/tmp/dir
+bun run build:data /some/tmp/dir/promedio4_v3_8semillas.csv
+```
 
-## Learn More
+The script asserts the day count and checks one cell against the raw rows. The source has no 2024-07-31 UTC slots, so 31 complete local days remain.
 
-To learn more about Next.js, take a look at the following resources:
+## Layout
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `lib/` — pure logic: grid geometry, crop assessment, alerts, colour scales (tested with `bun test`).
+- `scripts/build-forecast.ts` — CSV → `public/data/forecast.json`.
+- `app/components/` — `climate-app.tsx` (state, panels) and `grid-map.tsx` (Leaflet map).
+- `public/sw.js` — minimal service worker for notifications.
