@@ -18,7 +18,7 @@ Branch: feat/mapa-cultivos · Delivery: single-pr · Test runner: `bun test` (li
 
 - T1 · S1 · inline · data build script `scripts/build-forecast.ts` → `public/data/forecast.json` (daily per cell) with self-check · done
 - T2 · S2,S3 · inline · pure logic `lib/` (grid, crops, alerts, colors) + `bun test` · done (RED: missing modules → GREEN 14/14)
-- T3 · S1–S4 · inline · UI: Leaflet map, controls, detail panel, alerts, notifications · pending
+- T3 · S1–S4 · inline · UI: Leaflet map, controls, detail panel, alerts, notifications · done (tsc, lint, build, browser drive: alert + SW notification + parcel, desktop + mobile screenshots)
 
 ## Log
 
@@ -28,3 +28,4 @@ Branch: feat/mapa-cultivos · Delivery: single-pr · Test runner: `bun test` (li
 - L4: route — all tasks inline (no writer trigger: single sequential feature, no parallel units).
 - L5: T1 — source CSV has no 2024-07-31 UTC slots → 31 complete local days (07-02..07-29, 08-01..08-03). `forecast.json` 1.4 MB (375 KB gzip). Self-check asserts pass.
 - L6: T2 — first thresholds (≤ 0 °C, ≥ 50 km/h) fired on 29 of 31 days → raised to ≤ -1 °C and ≥ 60 km/h: alerts only on the 18–22 Jul cold spell; no wind case in the data. Assessed T1: medium, under_budget.
+- L7: T2 assessed medium, under_budget. T3 verified in headless Edge against `next start`: 18 Jul shows frost alert and a real SW notification; parcel saved to localStorage; no console errors; mobile 390px layout OK. Added @types/bun (next build type-checks tests/scripts).
