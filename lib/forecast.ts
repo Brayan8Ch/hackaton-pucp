@@ -3,6 +3,7 @@ import { CELLS } from "./grid";
 /** Daily aggregates per cell. Arrays are flat: value of (day, cell) at day * CELLS + cell. */
 export type Forecast = {
   source: string;
+  issued?: string; // "YYYY-MM-DD HH:MM" Lima time, set by the live GFS exporter
   days: string[]; // local dates (UTC-5), YYYY-MM-DD
   tmin: number[]; // °C
   tmax: number[]; // °C

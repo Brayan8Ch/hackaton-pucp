@@ -112,7 +112,7 @@ export default function ClimateApp() {
       <header className="border-b border-black/10 px-4 py-2 dark:border-white/15">
         <h1 className="text-lg font-semibold">Agroclima Áncash</h1>
         <p className="text-xs text-zinc-600 dark:text-zinc-400">
-          Pronóstico emitido el 08/12/2026: GFS de NOAA llevado a 3 km con nuestro modelo de IA (Cordillera Blanca).
+          Pronóstico{f?.issued && ` emitido el ${f.issued.slice(0, 10).split("-").reverse().join("/")}`}: GFS de NOAA llevado a 3 km con nuestro modelo de IA (Cordillera Blanca).
         </p>
         <p className="text-[10px] text-zinc-500 dark:text-zinc-500">
           Es una guía, no un aviso oficial: consulta a SENAMHI y a tu Agencia Agraria.
